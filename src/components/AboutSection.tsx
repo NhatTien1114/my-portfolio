@@ -1,19 +1,24 @@
 import { Code, Database, Terminal, Cloud } from "@phosphor-icons/react";
-import { useReveal } from "@revealjs/react";
-
+import { useScrollReveal, useStaggerReveal } from "@/hooks/useScrollReveal";
+import profileImg from '@/image/avatar.jpg';
 
 const AboutSection = () => {
-    const ref = useReveal();
+    const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
+    const gridRef = useStaggerReveal<HTMLDivElement>({ staggerDelay: 120 });
+
     const skills = [
-        { icon: <Code size={22} weight="duotone" />, title: 'Frontend Development', techs: 'React, Vue, Next.js, TailwindCSS' },
-        { icon: <Terminal size={22} weight="duotone" />, title: 'Backend Engineering', techs: 'Node.js, Python, Express, FastAPI' },
-        { icon: <Database size={22} weight="duotone" />, title: 'Database Management', techs: 'PostgreSQL, MongoDB, Redis' },
-        { icon: <Cloud size={22} weight="duotone" />, title: 'DevOps & Infrastructure', techs: 'Docker, CI/CD, AWS, Linux' },
+        { icon: <Code size={22} weight="duotone" />, title: 'Frontend Development', techs: 'React, Angular, Next.js, TailwindCSS' },
+        { icon: <Terminal size={22} weight="duotone" />, title: 'Backend Engineering', techs: 'Node.js, SpringBoot, Rest API' },
+        { icon: <Database size={22} weight="duotone" />, title: 'Database Management', techs: 'SQL Server, MongoDB, MySQL' },
+        { icon: <Cloud size={22} weight="duotone" />, title: 'DevOps & Infrastructure', techs: 'Docker, CI/CD, Git' },
     ]
 
     return (
         <section id="about" className="relative" style={{ background: 'var(--bg-secondary)' }}>
-            <div className="section-container" ref={ref}>
+            <div
+                className={`section-container scroll-reveal reveal-up ${isVisible ? 'scroll-reveal-visible' : ''}`}
+                ref={ref}
+            >
                 {/* Section title */}
                 <h2
                     className="text-3xl md:text-5xl font-bold text-center mb-16"
@@ -32,7 +37,7 @@ const AboutSection = () => {
                             className="w-full aspect-square rounded-lg flex items-center justify-center"
                             style={{ background: 'linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)' }}
                         >
-                            <span className="text-6xl opacity-30">👨‍💻</span>
+                            <img src={profileImg} alt="Profile" className="w-full h-full object-cover" />
                         </div>
 
                         {/* Stats bar */}
@@ -88,11 +93,12 @@ const AboutSection = () => {
                         </p>
 
                         {/* Skills grid */}
-                        <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3" ref={gridRef}>
                             {skills.map((skill) => (
                                 <div
                                     key={skill.title}
-                                    className="glass-card px-4 py-4 flex items-start gap-3"
+                                    className="glass-card px-4 py-4 flex items-start gap-3 scroll-reveal-child"
+                                    data-reveal-child
                                 >
                                     <span style={{ color: 'var(--accent-purple)' }}>{skill.icon}</span>
                                     <div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { CodeXml } from "lucide-react"
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -45,8 +46,8 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-          ? 'glass shadow-lg shadow-black/20'
-          : 'bg-transparent'
+        ? 'glass shadow-lg shadow-black/20'
+        : 'bg-transparent'
         }`}
     >
       <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-16">
@@ -66,7 +67,7 @@ const Navbar = () => {
               color: 'var(--accent-purple)',
             }}
           >
-            {'</>'}
+            <CodeXml />
           </span>
           <span
             className="font-semibold text-sm tracking-wide"

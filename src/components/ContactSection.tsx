@@ -1,16 +1,41 @@
 import { DiscordLogo, Envelope, FacebookLogo, GithubLogo, LinkedinLogo, MapPin } from '@phosphor-icons/react';
-import { useReveal } from '@revealjs/react'
+import { useScrollReveal, useStaggerReveal } from '@/hooks/useScrollReveal';
+import { useState } from 'react'
 
 const ContactSection = () => {
-    const ref = useReveal();
+    const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
+    const regularGridRef = useStaggerReveal<HTMLDivElement>({ staggerDelay: 100 });
+    const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
 
     const contacts = [
-        { icon: <GithubLogo size={28} weight="duotone" />, label: 'GitHub', value: 'TeaTea', href: '#', featured: true },
-        { icon: <LinkedinLogo size={28} weight="duotone" />, label: 'LinkedIn', value: 'TeaTea', href: '#', featured: true },
-        { icon: <FacebookLogo size={28} weight="duotone" />, label: 'Facebook', value: 'TeaTea', href: '#', featured: false },
-        { icon: <Envelope size={28} weight="duotone" />, label: 'Gmail', value: 'teatea@email.com', href: '#', featured: false },
-        { icon: <DiscordLogo size={28} weight="duotone" />, label: 'Discord', value: 'teatea', href: '#', featured: false },
-        { icon: <MapPin size={28} weight="duotone" />, label: 'Location', value: 'Vietnam', href: '#', featured: false },
+        {
+            icon: <GithubLogo size={28} weight="duotone" />
+            , label: 'GitHub', value: 'NhatTien1114', href: 'https://github.com/NhatTien1114', featured: true
+        },
+        {
+            icon: <LinkedinLogo size={28} weight="duotone" />
+            , label: 'LinkedIn', value: 'Tiến Nhật', href: 'https://www.linkedin.com/in/nhattien1114/', featured: true
+        },
+        {
+            icon: <FacebookLogo size={28} weight="duotone" />
+            , label: 'Facebook', value: 'Nhật Tiến', href: 'https://www.facebook.com/deeptry.tien/', featured: false
+            , brandColor: '#1877f2', brandBg: 'rgba(24, 119, 242, 0.15)'
+        },
+        {
+            icon: <Envelope size={28} weight="duotone" />
+            , label: 'Gmail', value: 'tongnguyennhattien140805@gmail.com', href: 'mailto:tongnguyennhattien140805@gmail.com', featured: false
+            , brandColor: '#ea4335', brandBg: 'rgba(234, 67, 53, 0.15)'
+        },
+        {
+            icon: <DiscordLogo size={28} weight="duotone" />
+            , label: 'Discord', value: 'nhattien0638', href: '#', featured: false
+            , brandColor: '#5865f2', brandBg: 'rgba(88, 101, 242, 0.15)'
+        },
+        {
+            icon: <MapPin size={28} weight="duotone" />
+            , label: 'Location', value: 'Gò Vấp, Tp.HCM', href: 'https://maps.app.goo.gl/Z7YnrKp5LVfVNK9u6', featured: false
+            , brandColor: '#34a853', brandBg: 'rgba(52, 168, 83, 0.15)'
+        },
     ]
 
 
@@ -19,7 +44,10 @@ const ContactSection = () => {
 
     return (
         <section id="contact" className="relative">
-            <div className="section-container" ref={ref}>
+            <div
+                className={`section-container scroll-reveal reveal-up ${isVisible ? 'scroll-reveal-visible' : ''}`}
+                ref={ref}
+            >
                 <h2
                     className="text-3xl md:text-5xl font-bold text-center mb-16"
                     style={{ fontFamily: 'var(--heading)' }}
@@ -58,18 +86,21 @@ const ContactSection = () => {
                 </div>
 
                 {/* Regular cards */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto" ref={regularGridRef}>
                     {regular.map((c) => (
                         <a
                             key={c.label}
                             href={c.href}
-                            className="glass-card flex flex-col items-center justify-center py-5 gap-3 group"
+                            className="glass-card flex flex-col items-center justify-center py-5 gap-3 group scroll-reveal-child"
+                            data-reveal-child
+                            onMouseEnter={() => setHoveredLabel(c.label)}
+                            onMouseLeave={() => setHoveredLabel(null)}
                         >
                             <span
                                 className="w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-300"
                                 style={{
-                                    background: 'rgba(255,255,255,0.04)',
-                                    color: 'var(--text-secondary)',
+                                    background: hoveredLabel === c.label ? c.brandBg : 'rgba(255,255,255,0.04)',
+                                    color: hoveredLabel === c.label ? c.brandColor : 'var(--text-secondary)',
                                 }}
                             >
                                 {c.icon}

@@ -105,7 +105,12 @@ body {
 /* ──────────────────────────────────────────────
    Typography
    ────────────────────────────────────────────── */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--heading);
   font-weight: 700;
   color: var(--text-primary);
@@ -129,6 +134,7 @@ a {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -136,30 +142,69 @@ a {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes scroll-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @keyframes particle-float {
-  0% { transform: translate(0, 0); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translate(var(--tx, 50px), var(--ty, -80px)); opacity: 0; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--tx, 50px), var(--ty, -80px));
+    opacity: 0;
+  }
 }
 
 .animate-fade-in-up {
@@ -193,6 +238,166 @@ a {
 
 .animate-scroll-bounce {
   animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+/* ──────────────────────────────────────────────
+   Scroll Reveal Animations
+   ────────────────────────────────────────────── */
+
+/* Base: hidden state */
+.scroll-reveal {
+  opacity: 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Variant: fade up (default) */
+.scroll-reveal.reveal-up {
+  transform: translateY(40px);
+}
+
+/* Variant: fade left */
+.scroll-reveal.reveal-left {
+  transform: translateX(-50px);
+}
+
+/* Variant: fade right */
+.scroll-reveal.reveal-right {
+  transform: translateX(50px);
+}
+
+/* Variant: scale in */
+.scroll-reveal.reveal-scale {
+  transform: scale(0.92);
+}
+
+/* Variant: blur in */
+.scroll-reveal.reveal-blur {
+  filter: blur(10px);
+  transform: translateY(20px);
+}
+
+/* Visible state — applied by JS */
+.scroll-reveal.scroll-reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* ── Staggered children ── */
+.scroll-reveal-child {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-child-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-reveal,
+  .scroll-reveal-child {
+    transition-duration: 0.01ms !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Scroll-to-Top Button
+   ────────────────────────────────────────────── */
+.scroll-to-top-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hover);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(59, 130, 246, 0.15));
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+  transition:
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.scroll-to-top-btn:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(59, 130, 246, 0.25));
+  box-shadow:
+    0 0 30px rgba(168, 85, 247, 0.3),
+    0 0 60px rgba(168, 85, 247, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.4);
+  transform: translateY(-3px) scale(1.05);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.scroll-to-top-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+@media (max-width: 640px) {
+  .scroll-to-top-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Cursor Glow Effect
+   ────────────────────────────────────────────── */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(circle,
+      rgba(168, 85, 247, 0.08) 0%,
+      rgba(139, 92, 246, 0.04) 30%,
+      transparent 70%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* Hide cursor glow on touch devices */
+@media (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
 }
 
 /* ──────────────────────────────────────────────
@@ -310,13 +515,33 @@ a {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ──────────────────────────────────────────────
+   Image Shimmer Effect
+   ────────────────────────────────────────────── */
+.img-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.25) 40%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(0, 0, 0, 0.25) 60%,
+      rgba(0, 0, 0, 0.25) 100%);
+  background-size: 200% 200%;
+  animation: shimmer 3s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-mono;
   }

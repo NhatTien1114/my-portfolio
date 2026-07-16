@@ -1,7 +1,13 @@
+import { CodeXml } from "lucide-react"
+import { useScrollReveal } from "@/hooks/useScrollReveal"
+
 const Footer = () => {
+    const { ref, isVisible } = useScrollReveal<HTMLElement>({ threshold: 0.3 });
+
     return (
         <footer
-            className="border-t py-6 px-6"
+            ref={ref}
+            className={`border-t py-6 px-6 scroll-reveal reveal-up ${isVisible ? 'scroll-reveal-visible' : ''}`}
             style={{ borderColor: 'var(--border-subtle)', background: 'var(--bg-secondary)' }}
         >
             <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -10,7 +16,7 @@ const Footer = () => {
                         className="text-xs px-1.5 py-0.5 rounded border"
                         style={{ borderColor: 'var(--border-subtle)', color: 'var(--accent-purple)' }}
                     >
-                        {'</>'}
+                        <CodeXml />
                     </span>
                     <span className="text-xs" style={{ color: 'var(--text-muted)', fontFamily: 'var(--mono)' }}>
                         © 2026 TeaTea. All rights reserved.

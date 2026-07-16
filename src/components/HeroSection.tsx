@@ -66,7 +66,7 @@ const HeroSection = () => {
             />
         )
     }
-    const techTags = ['React', 'Node.js', 'TypeScript', 'Python', 'Docker', 'PostgreSQL']
+    const techTags = ['React', 'Node.js', 'TypeScript', 'Docker', 'MongoDB', 'Spring Boot']
 
     return (
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">

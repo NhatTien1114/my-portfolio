@@ -1,5 +1,5 @@
 import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
-import { useScrollReveal, useStaggerReveal } from '@/hooks/useScrollReveal';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import demoTeasound from '@/image/demo_teasound.png';
 
 const ProjectSection = () => {

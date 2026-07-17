@@ -1,7 +1,7 @@
 import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import demoTeasound from '../assets/images/demo_teasound.png';
-import demoElearning from '../assets/images/demo_elearning.png';
+import demoTeasound from '../public/images/demo_teasound.png';
+import demoElearning from '../public/images/demo_elearning.png';
 
 const ProjectSection = () => {
     const { ref, isVisible } = useScrollReveal<HTMLDivElement>();

@@ -107,7 +107,7 @@ const HeroSection = () => {
                         WebkitTextFillColor: 'transparent',
                     }}
                 >
-                    TeaTea
+                    Nhat Tien
                 </h1>
 
                 {/* Alias */}

@@ -5,6 +5,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: 'HF Gesco';
+  src: url('./assets/fonts/HFGESCO-FREE.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ──────────────────────────────────────────────
    Design Tokens
    ────────────────────────────────────────────── */
@@ -24,11 +32,11 @@
   --glow-purple: rgba(168, 85, 247, 0.15);
   --glow-blue: rgba(59, 130, 246, 0.1);
 
-  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: 'HF Gesco', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'HF Gesco', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
 
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
   color-scheme: dark;

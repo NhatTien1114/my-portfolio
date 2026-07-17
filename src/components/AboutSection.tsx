@@ -1,6 +1,6 @@
 import { Code, Database, Terminal, Cloud } from "@phosphor-icons/react";
 import { useScrollReveal, useStaggerReveal } from "@/hooks/useScrollReveal";
-import profileImg from '@/image/avatar.jpg';
+import profileImg from '../assets/image/avatar.jpg';
 
 const AboutSection = () => {
     const { ref, isVisible } = useScrollReveal<HTMLDivElement>();

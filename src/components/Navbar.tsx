@@ -79,32 +79,32 @@ const Navbar = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault()
-                handleNavClick(link.href)
-              }}
-              className="relative text-sm transition-colors duration-300 hover:text-white"
-              style={{
-                color:
-                  activeSection === link.href.replace('#', '')
-                    ? 'var(--text-primary)'
-                    : 'var(--text-muted)',
-                fontFamily: 'var(--mono)',
-              }}
-            >
-              {link.label}
-              {activeSection === link.href.replace('#', '') && (
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.replace('#', '');
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleNavClick(link.href)
+                }}
+                className="group relative text-sm transition-colors duration-300 hover:text-white pb-1"
+                style={{
+                  color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
+                  fontFamily: 'var(--mono)',
+                }}
+              >
+                {link.label}
                 <span
-                  className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full"
+                  className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full transition-transform duration-300 origin-center 
+                    ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                    }`}
                   style={{ background: 'var(--accent-purple)' }}
                 />
-              )}
-            </a>
-          ))}
+              </a>
+            );
+          })}
         </div>
 
         {/* Mobile hamburger */}

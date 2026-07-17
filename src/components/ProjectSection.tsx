@@ -1,6 +1,7 @@
 import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import demoTeasound from '@/image/demo_teasound.png';
+import demoTeasound from '../assets/images/demo_teasound.png';
+import demoElearning from '../assets/images/demo_elearning.png';
 
 const ProjectSection = () => {
     const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
@@ -19,14 +20,14 @@ const ProjectSection = () => {
         },
         {
             num: '02',
-            type: 'Full-Stack App',
-            title: 'Project Beta',
+            type: 'Web App',
+            title: 'Ucademy',
             description:
-                'An intelligent content management system with AI-powered recommendations, user analytics, and a modern, responsive interface.',
-            techs: ['Next.js', 'TypeScript', 'MongoDB', 'TailwindCSS'],
-            github: '#',
-            demo: null,
-            image: null,
+                'Ucademy is a comprehensive learning management system (LMS) built with NextJS, Tailwind CSS, and MongoDB. It features secure email/password authentication, real-time course content synchronization, student progress tracking, interactive course materials, and a robust admin dashboard for content management and user analytics.',
+            techs: ['Next.js', 'TailwindCSS', 'MongoDB'],
+            github: 'https://github.com/NhatTien1114/nextjs-e-learning',
+            demo: "https://ucademy-nhattien1114s-projects.vercel.app/",
+            image: demoElearning,
         },
     ]
 

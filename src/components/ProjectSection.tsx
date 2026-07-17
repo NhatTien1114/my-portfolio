@@ -1,7 +1,5 @@
 import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import demoTeasound from '../public/image/demo_teasound.png';
-import demoElearning from '../public/image/demo_elearning.png';
 
 const ProjectSection = () => {
     const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
@@ -16,7 +14,7 @@ const ProjectSection = () => {
             techs: ['Next.js', 'TailwindCSS', 'Spring Boot', 'MySQL'],
             github: 'https://github.com/NhatTien1114/teasound-music-player-frontend',
             demo: '#',
-            image: demoTeasound,
+            image: "/image/demo_teasound.png",
         },
         {
             num: '02',
@@ -27,7 +25,7 @@ const ProjectSection = () => {
             techs: ['Next.js', 'TailwindCSS', 'MongoDB'],
             github: 'https://github.com/NhatTien1114/nextjs-e-learning',
             demo: "https://ucademy-nhattien1114s-projects.vercel.app/",
-            image: demoElearning,
+            image: "/image/demo_elearning.png",
         },
     ]
 

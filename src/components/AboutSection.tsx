@@ -1,6 +1,5 @@
 import { Code, Database, Terminal, Cloud } from "@phosphor-icons/react";
 import { useScrollReveal, useStaggerReveal } from "@/hooks/useScrollReveal";
-import profileImg from '../public/image/avatar.jpg';
 
 const AboutSection = () => {
     const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
@@ -37,7 +36,7 @@ const AboutSection = () => {
                             className="w-full aspect-square rounded-lg flex items-center justify-center"
                             style={{ background: 'linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)' }}
                         >
-                            <img src={profileImg} alt="Profile" className="w-full h-full object-cover" />
+                            <img src="/image/avatar.jpg" alt="Profile" className="w-full h-full object-cover" />
                         </div>
 
                         {/* Stats bar */}

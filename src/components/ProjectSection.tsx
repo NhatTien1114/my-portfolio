@@ -18,14 +18,14 @@ const ProjectSection = () => {
         },
         {
             num: '02',
-            type: 'Web App',
-            title: 'Ucademy',
+            type: 'Full-Stack App',
+            title: 'Socia',
             description:
-                'Ucademy is a comprehensive learning management system (LMS) built with NextJS, Tailwind CSS, and MongoDB. It features secure email/password authentication, real-time course content synchronization, student progress tracking, interactive course materials, and a robust admin dashboard for content management and user analytics.',
-            techs: ['Next.js', 'TailwindCSS', 'MongoDB'],
-            github: 'https://github.com/NhatTien1114/nextjs-e-learning',
-            demo: "https://ucademy-nhattien1114s-projects.vercel.app/",
-            image: "/image/demo_elearning.png",
+                'Socia is a full-stack chat application for connecting people through direct messages and group conversations. Built with React, TypeScript, and Spring Boot, it features JWT authentication, a responsive chat interface, and MySQL-backed conversation and message management.',
+            techs: ['React', 'TypeScript', 'TailwindCSS', 'Spring Boot', 'MySQL'],
+            github: 'https://github.com/NhatTien1114/socia',
+            demo: "https://socia-two.vercel.app/",
+            image: "/image/demo_socia.png",
         },
     ]
 

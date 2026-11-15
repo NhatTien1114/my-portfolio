@@ -23,7 +23,7 @@ const ContactSection = () => {
         },
         {
             icon: <Envelope size={28} weight="duotone" />
-            , label: 'Gmail', value: 'tongnguyennhattien140805@gmail.com', href: 'mailto:tongnguyennhattien140805@gmail.com', featured: false
+            , label: 'Gmail', value: 'tnntien14.work@gmail.com', href: 'mailto:tnntien14.work@gmail.com', featured: false
             , brandColor: '#ea4335', brandBg: 'rgba(234, 67, 53, 0.15)'
         },
         {

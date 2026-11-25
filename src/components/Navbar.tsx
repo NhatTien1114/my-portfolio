@@ -9,16 +9,15 @@ const navLinks = [
 ]
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false)
+  const [isScrolling, setIsScrolling] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const progressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-
+    let idleTimer: number | undefined
+    const updatePosition = () => {
       const range = document.documentElement.scrollHeight - window.innerHeight
       const fraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${fraction})`
@@ -40,15 +39,22 @@ const Navbar = () => {
       }
       setActiveSection('')
     }
+    const handleScroll = () => {
+      setIsScrolling(true)
+      window.clearTimeout(idleTimer)
+      idleTimer = window.setTimeout(() => setIsScrolling(false), 150)
+      updatePosition()
+    }
     window.addEventListener('scroll', handleScroll, { passive: true })
-    const observer = new ResizeObserver(handleScroll)
+    const observer = new ResizeObserver(updatePosition)
     observer.observe(document.body)
-    window.addEventListener('resize', handleScroll)
-    handleScroll()
+    window.addEventListener('resize', updatePosition)
+    updatePosition()
     return () => {
       observer.disconnect()
       window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', handleScroll)
+      window.removeEventListener('resize', updatePosition)
+      window.clearTimeout(idleTimer)
     }
   }, [])
 
@@ -62,9 +68,9 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-        ? 'glass shadow-lg shadow-black/20'
-        : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-white/10 shadow-lg shadow-black/20 transition-colors duration-150 motion-reduce:transition-none ${isScrolling
+        ? 'bg-[#191721]/65 backdrop-blur-md'
+        : 'bg-[#191721]'
         }`}
     >
       <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[var(--nav-height)]">

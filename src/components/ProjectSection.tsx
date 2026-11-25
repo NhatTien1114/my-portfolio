@@ -1,33 +1,35 @@
+import { useRef } from 'react';
+import { X } from 'lucide-react';
 import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
+const projects = [
+    {
+        num: '01',
+        type: 'Full-Stack App',
+        title: 'Tea Sound',
+        description:
+            'TeaSound — A full-stack music streaming web application inspired by SoundCloud/Spotify, built with Next.js 14, TypeScript, and Spring Boot 3. Features Google OAuth2 authentication, song upload with UploadThing, and a MySQL-backed REST API secured with Spring Security.',
+        techs: ['Next.js', 'TailwindCSS', 'Spring Boot', 'MySQL'],
+        github: 'https://github.com/NhatTien1114/teasound-music-player-frontend',
+        demo: '#',
+        image: "/image/demo_teasound.png",
+    },
+    {
+        num: '02',
+        type: 'Full-Stack App',
+        title: 'Socia',
+        description:
+            'Socia is a full-stack chat application for connecting people through direct messages and group conversations. Built with React, TypeScript, and Spring Boot, it features JWT authentication, a responsive chat interface, and MySQL-backed conversation and message management.',
+        techs: ['React', 'TypeScript', 'TailwindCSS', 'Spring Boot', 'MySQL'],
+        github: 'https://github.com/NhatTien1114/socia',
+        demo: "https://socia-two.vercel.app/",
+        image: "/image/demo_socia.png",
+    },
+]
+
 const ProjectSection = () => {
     const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
-
-    const projects = [
-        {
-            num: '01',
-            type: 'Full-Stack App',
-            title: 'Tea Sound',
-            description:
-                'TeaSound — A full-stack music streaming web application inspired by SoundCloud/Spotify, built with Next.js 14, TypeScript, and Spring Boot 3. Features Google OAuth2 authentication, song upload with UploadThing, and a MySQL-backed REST API secured with Spring Security.',
-            techs: ['Next.js', 'TailwindCSS', 'Spring Boot', 'MySQL'],
-            github: 'https://github.com/NhatTien1114/teasound-music-player-frontend',
-            demo: '#',
-            image: "/image/demo_teasound.png",
-        },
-        {
-            num: '02',
-            type: 'Full-Stack App',
-            title: 'Socia',
-            description:
-                'Socia is a full-stack chat application for connecting people through direct messages and group conversations. Built with React, TypeScript, and Spring Boot, it features JWT authentication, a responsive chat interface, and MySQL-backed conversation and message management.',
-            techs: ['React', 'TypeScript', 'TailwindCSS', 'Spring Boot', 'MySQL'],
-            github: 'https://github.com/NhatTien1114/socia',
-            demo: "https://socia-two.vercel.app/",
-            image: "/image/demo_socia.png",
-        },
-    ]
 
     return (
         <section id="projects" className="relative">
@@ -53,11 +55,13 @@ const ProjectSection = () => {
     )
 }
 
-function ProjectCard({ project, idx }: { project: any; idx: number }) {
+function ProjectCard({ project, idx }: { project: (typeof projects)[number]; idx: number }) {
     const { ref, isVisible } = useScrollReveal<HTMLDivElement>({
         threshold: 0.1,
         rootMargin: '0px 0px -80px 0px',
     });
+
+    const dialog = useRef<HTMLDialogElement>(null);
 
     return (
         <div
@@ -65,28 +69,35 @@ function ProjectCard({ project, idx }: { project: any; idx: number }) {
             className={`grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-reveal ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'} ${isVisible ? 'scroll-reveal-visible' : ''}`}
             style={{ direction: idx % 2 === 1 ? 'rtl' : 'ltr' }}
         >
-            {/* Screenshot placeholder */}
-            <div
-                className="glass-card overflow-hidden rounded-xl aspect-video flex items-center justify-center"
-                style={{ direction: 'ltr' }}
+            <button
+                type="button"
+                aria-label={`Enlarge ${project.title} screenshot`}
+                aria-haspopup="dialog"
+                onClick={() => dialog.current?.showModal()}
+                className="project-thumbnail glass-card relative overflow-hidden rounded-xl aspect-video cursor-pointer"
             >
-                <div
-                    className="w-full h-full flex items-center justify-center relative"
-                    style={{
-                        background: `linear-gradient(135deg, ${idx % 2 === 0
-                            ? 'rgba(168,85,247,0.08), rgba(59,130,246,0.05)'
-                            : 'rgba(59,130,246,0.08), rgba(16,185,129,0.05)'
-                            })`,
-                    }}
-                >
-                    {project.image ? (
-                        <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
-                    ) : (
-                        <span className="text-4xl opacity-20">🖼️</span>
-                    )}
-                    <div className="absolute inset-0 img-shimmer pointer-events-none"></div>
+                <img src={project.image} alt={`${project.title} interface`} className="w-full h-full object-cover" />
+                <span aria-hidden="true" className="img-shimmer" />
+            </button>
+            <dialog
+                ref={dialog}
+                aria-label={`${project.title} screenshot`}
+                className="project-preview"
+                dir="ltr"
+                onClick={event => {
+                    if (event.target === event.currentTarget) dialog.current?.close();
+                }}
+            >
+                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+                    <strong>{project.title}</strong>
+                    <button type="button" aria-label="Close preview" className="p-2 rounded hover:bg-white/10" onClick={() => dialog.current?.close()}>
+                        <X size={20} />
+                    </button>
                 </div>
-            </div>
+                <div className="p-2 sm:p-4">
+                    <img src={project.image} alt={`${project.title} interface`} className="preview-image" />
+                </div>
+            </dialog>
 
             {/* Project info */}
             <div style={{ direction: 'ltr' }}>

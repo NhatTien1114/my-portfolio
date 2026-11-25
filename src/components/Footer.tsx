@@ -1,43 +1,45 @@
-import { CodeXml } from "lucide-react"
-import { useScrollReveal } from "@/hooks/useScrollReveal"
+import { DiscordLogo, Envelope, FacebookLogo, GithubLogo, LinkedinLogo, MapPin } from '@phosphor-icons/react'
 
-const Footer = () => {
-    const { ref, isVisible } = useScrollReveal<HTMLElement>({ threshold: 0.3 });
+const channels = [
+    { label: 'Gmail', value: 'tnntien14.work@gmail.com', href: 'mailto:tnntien14.work@gmail.com', icon: Envelope },
+    { label: 'GitHub', value: 'github.com/NhatTien1114', href: 'https://github.com/NhatTien1114', icon: GithubLogo },
+    { label: 'LinkedIn', value: 'LinkedIn', href: 'https://www.linkedin.com/in/nhattien1114/', icon: LinkedinLogo },
+    { label: 'Facebook', value: 'Facebook', href: 'https://www.facebook.com/deeptry.tien/', icon: FacebookLogo },
+]
 
+export default function Footer() {
     return (
-        <footer
-            ref={ref}
-            className={`border-t py-6 px-6 scroll-reveal reveal-up ${isVisible ? 'scroll-reveal-visible' : ''}`}
-            style={{ borderColor: 'var(--border-subtle)', background: 'var(--bg-secondary)' }}
-        >
-            <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                    <span
-                        className="text-xs px-1.5 py-0.5 rounded border"
-                        style={{ borderColor: 'var(--border-subtle)', color: 'var(--accent-purple)' }}
-                    >
-                        <CodeXml />
-                    </span>
-                    <span className="text-xs" style={{ color: 'var(--text-muted)', fontFamily: 'var(--mono)' }}>
-                        © 2026 TeaTea. All rights reserved.
-                    </span>
+        <footer className="contact-footer" id="contact" aria-label="Contact">
+            <div className="footer-inner">
+                <div className="footer-columns">
+                    <div>
+                        <div className="footer-brand"><span aria-hidden="true">NT</span> Nhat Tien</div>
+                        <p className="footer-intro">Software engineer building full-stack applications with React, TypeScript and Spring Boot.</p>
+                        <a className="footer-location" href="https://maps.app.goo.gl/Z7YnrKp5LVfVNK9u6"><MapPin /> Gò Vấp, TP. HCM</a>
+                    </div>
+                    <nav aria-label="Footer navigation">
+                        <h2>Navigation</h2>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#tech-stack">Tech Stack</a></li>
+                        </ul>
+                    </nav>
+                    <div>
+                        <h2>Direct contact</h2>
+                        <ul className="contact-links">
+                            {channels.map(({ label, value, href, icon: Icon }) => (
+                                <li key={label}><a href={href}><Icon aria-hidden="true" />{value}</a></li>
+                            ))}
+                            <li><span><DiscordLogo aria-hidden="true" />nhattien0638</span></li>
+                        </ul>
+                    </div>
                 </div>
-
-                <div className="flex items-center gap-6">
-                    {['About', 'Projects', 'Tech Stack', 'Contact'].map((label) => (
-                        <a
-                            key={label}
-                            href={`#${label.toLowerCase().replace(/\s+/g, '-')}`}
-                            className="text-xs transition-colors duration-300 hover:text-white"
-                            style={{ color: 'var(--text-muted)', fontFamily: 'var(--mono)' }}
-                        >
-                            {label}
-                        </a>
-                    ))}
+                <div className="footer-base">
+                    <small>© 2026 TeaTea. All rights reserved.</small>
                 </div>
             </div>
         </footer>
     )
 }
-
-export default Footer

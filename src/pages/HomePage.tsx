@@ -1,6 +1,5 @@
 import HeroSection from '@/components/HeroSection'
 import AboutSection from '@/components/AboutSection'
-import ContactSection from '@/components/ContactSection'
 import Footer from '@/components/Footer'
 import ProjectSection from '@/components/ProjectSection'
 import TechstackSection from '@/components/TechstackSection'
@@ -12,7 +11,6 @@ const HomePage = () => {
             <AboutSection />
             <ProjectSection />
             <TechstackSection />
-            <ContactSection />
             <Footer />
         </div>
     )

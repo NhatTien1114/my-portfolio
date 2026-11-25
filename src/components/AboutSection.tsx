@@ -13,7 +13,7 @@ const AboutSection = () => {
     ]
 
     return (
-        <section id="about" className="relative" style={{ background: 'var(--bg-secondary)' }}>
+        <section id="about" className="relative section-atmosphere">
             <div
                 className={`section-container scroll-reveal reveal-up ${isVisible ? 'scroll-reveal-visible' : ''}`}
                 ref={ref}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { CodeXml } from "lucide-react"
 
 const navLinks = [
@@ -13,11 +13,20 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState('')
   const [mobileOpen, setMobileOpen] = useState(false)
 
+  const progressRef = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
 
-      // Scrollspy
+      const range = document.documentElement.scrollHeight - window.innerHeight
+      const fraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${fraction})`
+      if (range > 0 && window.scrollY >= range - 1 && document.getElementById('contact')) {
+        setActiveSection('contact')
+        return
+      }
+
       const sections = navLinks.map((l) => l.href.replace('#', ''))
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i])
@@ -32,7 +41,15 @@ const Navbar = () => {
       setActiveSection('')
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    const observer = new ResizeObserver(handleScroll)
+    observer.observe(document.body)
+    window.addEventListener('resize', handleScroll)
+    handleScroll()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
   }, [])
 
   const handleNavClick = (href: string) => {
@@ -50,7 +67,7 @@ const Navbar = () => {
         : 'bg-transparent'
         }`}
     >
-      <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-16">
+      <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[var(--nav-height)]">
         {/* Logo */}
         <a
           href="#"
@@ -70,7 +87,7 @@ const Navbar = () => {
             <CodeXml />
           </span>
           <span
-            className="font-semibold text-sm tracking-wide"
+            className="font-semibold text-base tracking-wide"
             style={{ color: 'var(--text-primary)', fontFamily: 'var(--mono)' }}
           >
             DevPortfolio
@@ -89,7 +106,7 @@ const Navbar = () => {
                   e.preventDefault()
                   handleNavClick(link.href)
                 }}
-                className="group relative text-sm transition-colors duration-300 hover:text-white pb-1"
+                className="group relative text-base transition-colors duration-300 hover:text-white pb-1"
                 style={{
                   color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
                   fontFamily: 'var(--mono)',
@@ -111,6 +128,7 @@ const Navbar = () => {
         <button
           className="md:hidden flex flex-col gap-[5px] p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
           aria-label="Toggle menu"
         >
           <span
@@ -133,6 +151,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
+        inert={!mobileOpen}
         className={`md:hidden transition-all duration-300 overflow-hidden ${mobileOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
           }`}
         style={{ background: 'rgba(10, 10, 15, 0.95)' }}
@@ -160,6 +179,7 @@ const Navbar = () => {
           ))}
         </div>
       </div>
+      <div aria-hidden="true" ref={progressRef} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[var(--accent-purple)]" />
     </nav>
   )
 }

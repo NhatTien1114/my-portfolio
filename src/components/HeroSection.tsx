@@ -69,7 +69,7 @@ const HeroSection = () => {
     const techTags = ['React', 'Node.js', 'TypeScript', 'Docker', 'MongoDB', 'Spring Boot']
 
     return (
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
             {/* Grid background */}
             <div className="absolute inset-0 grid-bg" />
 
